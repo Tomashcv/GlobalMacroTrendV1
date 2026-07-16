@@ -1,0 +1,22 @@
+version: 1
+
+warmup:
+  start: 2006-02-01
+  end: 2007-02-28
+
+development:
+  start: 2007-03-01
+  end: 2014-12-31
+
+validation:
+  start: 2015-01-01
+  end: 2019-12-31
+
+frozen_test:
+  start: 2020-01-01
+  end: 2025-12-31
+  status: sealed
+
+shadow:
+  start: 2026-01-01
+  status: incomplete_future_extension

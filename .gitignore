@@ -1,0 +1,83 @@
+# Environments and credentials
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebook outputs and scratch work
+.ipynb_checkpoints/
+notebooks/scratch/**
+
+# Raw and processed data
+data/raw/**
+data/canonical/**
+data/external/**
+
+# Preserve empty directory structure
+!data/raw/**/
+!data/raw/**/.gitkeep
+!data/canonical/**/
+!data/canonical/**/.gitkeep
+!data/external/**/
+!data/external/**/.gitkeep
+
+# Generated artifacts
+storage/manifests/**
+storage/audits/**
+storage/reports/**
+storage/logs/**
+storage/cache/**
+
+!storage/manifests/**/
+!storage/manifests/**/.gitkeep
+!storage/audits/**/
+!storage/audits/**/.gitkeep
+!storage/reports/**/
+!storage/reports/**/.gitkeep
+!storage/logs/**/
+!storage/logs/**/.gitkeep
+!storage/cache/**/
+!storage/cache/**/.gitkeep
+
+# Common datasets and generated files
+*.csv
+*.csv.gz
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.pickle
+*.joblib
+*.sqlite
+*.db
+*.h5
+*.hdf5
+*.zip
+*.tar
+*.tar.gz
+
+# Small committed test fixtures are allowed
+!tests/fixtures/*.csv
+!tests/fixtures/*.json
+!tests/fixtures/*.yaml

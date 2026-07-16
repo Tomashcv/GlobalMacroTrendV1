@@ -1,0 +1,11 @@
+version: 1
+cost_basis: actual_traded_notional
+rates_are_one_way_bps: true
+
+scenarios:
+  zero: 0
+  primary_candidate: 5
+  stress: 10
+  severe: 25
+
+status: not_yet_frozen

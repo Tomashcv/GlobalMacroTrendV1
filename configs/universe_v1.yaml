@@ -1,0 +1,28 @@
+version: 1
+mode: research_only
+base_currency: USD
+exchange_timezone: America/New_York
+
+assets:
+  - symbol: SPY
+    sleeve: us_equity
+  - symbol: QQQ
+    sleeve: us_equity
+  - symbol: EFA
+    sleeve: developed_ex_us_equity
+  - symbol: EEM
+    sleeve: emerging_market_equity
+  - symbol: IEF
+    sleeve: intermediate_treasury
+  - symbol: TLT
+    sleeve: long_treasury
+  - symbol: GLD
+    sleeve: gold
+  - symbol: DBC
+    sleeve: commodity_futures
+  - symbol: VNQ
+    sleeve: real_estate
+
+cash:
+  primary: TBILL_3M
+  sensitivity: CASH_ZERO

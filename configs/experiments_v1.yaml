@@ -1,0 +1,22 @@
+version: 1
+mode: research_only
+
+baselines:
+  - CASH_ZERO
+  - TBILL_3M
+  - SPY_BUY_AND_HOLD
+  - SIXTY_FORTY_MONTHLY
+  - EQUAL_WEIGHT_MONTHLY
+
+candidate_rules:
+  - absolute_momentum_12m_fixed_sleeves
+  - moving_average_10m_fixed_sleeves
+  - positive_momentum_12m_top3
+
+execution:
+  signal: final_regular_session_close_of_month
+  trade: next_regular_session_open
+  leverage: false
+  shorting: false
+
+status: preregistration_draft
