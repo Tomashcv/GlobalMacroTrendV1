@@ -1,0 +1,45 @@
+version: 1
+status: frozen_before_strategy_backtests
+frozen_on: 2026-07-17
+mode: research_only
+
+primary_cash_id: TBILL_3M
+zero_cash_id: CASH_ZERO
+
+primary_series:
+  provider: FRED
+  series_id: DGS3MO
+  units: annual_percent
+  quote_semantics: three_month_treasury_constant_maturity_investment_basis
+
+audit_series:
+  provider: FRED
+  series_id: DTB3
+  role: independent_cross_check_only
+
+temporal_policy:
+  rate_selection: latest_numeric_observation_strictly_before_session_date
+  same_day_observation_allowed: false
+  maximum_staleness_calendar_days: 10
+
+accrual:
+  method: simple_interest
+  day_count: ACT_365_FIXED
+  interval_start: regular_session_open
+  interval_end: next_regular_session_open
+  include_weekends_and_holidays: true
+  intra_interval_rate_updates: false
+
+index:
+  initial_value: 1.0
+  initial_session: 2006-02-06
+  final_session: 2019-12-31
+  accrue_beyond_final_session: false
+
+negative_rates:
+  allowed: true
+  minimum_valid_annual_rate_pct: -100.0
+
+frozen_test:
+  start: 2020-01-01
+  access_allowed: false
