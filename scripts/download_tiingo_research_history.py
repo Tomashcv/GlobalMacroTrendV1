@@ -14,6 +14,7 @@ from global_macro_trend.data.research_window import (
     FROZEN_TEST_START,
     RESEARCH_HISTORY_END,
     RESEARCH_HISTORY_START,
+    ResearchWindowError,
     normalize_research_symbols,
     validate_research_history_window,
 )
@@ -208,4 +209,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ResearchWindowError as exc:
+        raise SystemExit(f"ERROR: {exc}") from None
