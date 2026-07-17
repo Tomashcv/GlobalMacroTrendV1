@@ -1,28 +1,63 @@
 version: 1
+status: frozen_before_full_history_download
+frozen_on: 2026-07-17
 mode: research_only
+
 base_currency: USD
+exchange_calendar: XNYS
 exchange_timezone: America/New_York
+
+common_investable_start: 2006-02-06
+limiting_start_symbol: DBC
 
 assets:
   - symbol: SPY
     sleeve: us_equity
+    relative_rotation_group: us_equity_core
+
   - symbol: QQQ
-    sleeve: us_equity
+    sleeve: us_growth_equity
+    relative_rotation_group: us_equity_core
+
   - symbol: EFA
     sleeve: developed_ex_us_equity
+    relative_rotation_group: developed_ex_us_equity
+
   - symbol: EEM
     sleeve: emerging_market_equity
+    relative_rotation_group: emerging_market_equity
+
   - symbol: IEF
     sleeve: intermediate_treasury
+    relative_rotation_group: treasury_duration
+
   - symbol: TLT
     sleeve: long_treasury
+    relative_rotation_group: treasury_duration
+
   - symbol: GLD
     sleeve: gold
+    relative_rotation_group: gold
+
   - symbol: DBC
     sleeve: commodity_futures
+    relative_rotation_group: commodity_futures
+
   - symbol: VNQ
     sleeve: real_estate
+    relative_rotation_group: real_estate
 
 cash:
   primary: TBILL_3M
   sensitivity: CASH_ZERO
+
+relative_rotation_constraints:
+  maximum_selected_per_group:
+    us_equity_core: 1
+    treasury_duration: 1
+
+universe_policy:
+  additions_after_freeze: prohibited
+  removals_after_freeze: prohibited
+  synthetic_pre_inception_history: prohibited
+  retrospective_ticker_substitution: prohibited

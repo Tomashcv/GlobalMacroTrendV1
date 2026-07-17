@@ -1,22 +1,74 @@
 version: 1
+status: frozen_before_full_history_download
+frozen_on: 2026-07-17
 mode: research_only
 
-baselines:
-  - CASH_ZERO
-  - TBILL_3M
-  - SPY_BUY_AND_HOLD
-  - SIXTY_FORTY_MONTHLY
-  - EQUAL_WEIGHT_MONTHLY
-
-candidate_rules:
-  - absolute_momentum_12m_fixed_sleeves
-  - moving_average_10m_fixed_sleeves
-  - positive_momentum_12m_top3
+portfolio_constraints:
+  long_only: true
+  leverage_allowed: false
+  shorting_allowed: false
+  maximum_total_weight: 1.0
+  minimum_cash_weight: 0.0
 
 execution:
   signal: final_regular_session_close_of_month
   trade: next_regular_session_open
-  leverage: false
-  shorting: false
+  price_field: adjusted_open
+  require_execution_price: true
+  missing_execution_price_policy: retain_slot_in_cash
 
-status: preregistration_draft
+baselines:
+  - id: CASH_ZERO
+    role: diagnostic
+
+  - id: TBILL_3M
+    role: defensive_baseline
+
+  - id: SPY_BUY_AND_HOLD
+    role: equity_baseline
+
+  - id: SIXTY_FORTY_MONTHLY
+    role: diversified_baseline
+    weights:
+      SPY: 0.60
+      IEF: 0.40
+
+  - id: EQUAL_WEIGHT_MONTHLY
+    role: universe_baseline
+    number_of_assets: 9
+
+candidate_rules:
+  - id: absolute_momentum_12m_fixed_sleeves
+    role: primary
+    lookback_months: 12
+    trend_threshold: 0.0
+    asset_weight_when_eligible: 0.1111111111111111
+    ineligible_weight_destination: TBILL_3M
+
+  - id: moving_average_10m_fixed_sleeves
+    role: secondary
+    lookback_months: 10
+    trend_condition: month_end_price_above_month_end_moving_average
+    asset_weight_when_eligible: 0.1111111111111111
+    ineligible_weight_destination: TBILL_3M
+
+  - id: positive_momentum_12m_top3
+    role: secondary
+    lookback_months: 12
+    trend_threshold: 0.0
+    maximum_selected_assets: 3
+    weight_per_available_slot: 0.3333333333333333
+    empty_slot_destination: TBILL_3M
+    apply_relative_rotation_group_constraints: true
+
+forbidden_v1_search:
+  - additional_lookbacks
+  - optimized_top_k
+  - volatility_targeting
+  - inverse_volatility_weighting
+  - covariance_optimization
+  - leverage
+  - short_positions
+  - macroeconomic_features
+  - machine_learning
+  - hyperparameter_optimization

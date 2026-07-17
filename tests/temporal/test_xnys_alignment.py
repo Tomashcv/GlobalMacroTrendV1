@@ -66,3 +66,21 @@ def test_missing_exchange_session_fails_closed() -> None:
 
     assert audit["status"] == "fail"
     assert audit["missing_sessions"] == ["2012-03-30"]
+
+
+def test_sessions_before_dynamic_default_bound_are_supported() -> None:
+    rows = [
+        _row("2006-02-06"),
+        _row("2006-02-07"),
+    ]
+
+    audit = audit_xnys_alignment(
+        rows,
+        symbol="DBC",
+    )
+
+    assert audit["status"] == "pass"
+    assert audit["provider_row_count"] == 2
+    assert audit["expected_xnys_session_count"] == 2
+    assert audit["missing_sessions"] == []
+    assert audit["non_session_dates"] == []

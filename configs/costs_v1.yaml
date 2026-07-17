@@ -1,11 +1,29 @@
 version: 1
+status: scenarios_frozen_economic_assumption_not_yet_validated
+frozen_on: 2026-07-17
+
 cost_basis: actual_traded_notional
 rates_are_one_way_bps: true
+cash_leg_charged_separately: false
+fund_expense_ratios_subtracted_again: false
 
 scenarios:
-  zero: 0
-  primary_candidate: 5
-  stress: 10
-  severe: 25
+  zero:
+    one_way_bps: 0
+    role: gross_diagnostic
 
-status: not_yet_frozen
+  primary_candidate:
+    one_way_bps: 5
+    role: provisional_primary
+
+  stress:
+    one_way_bps: 10
+    role: robustness
+
+  severe:
+    one_way_bps: 25
+    role: severe_robustness
+
+selection_policy:
+  changing_costs_after_validation_results: prohibited
+  selecting_best_cost_scenario: prohibited

@@ -1,0 +1,53 @@
+{
+  "design_id": "GlobalMacroTrendV1",
+  "development_end": "2014-12-31",
+  "files": {
+    "configs/costs_v1.yaml": {
+      "bytes": 603,
+      "sha256": "5103970911fc6303b232a8c387790ab7ca3d5555bd9584ddd848e51cc3d8b0f7"
+    },
+    "configs/experiments_v1.yaml": {
+      "bytes": 1806,
+      "sha256": "78205f5765cccd061c65f110449c5f6280fe6a2dda50c9a5f3a412d9226f90c3"
+    },
+    "configs/splits_v1.yaml": {
+      "bytes": 837,
+      "sha256": "f22025e193dbac11e18e7b04b3af21cbd50945490979f206dad1a5fe7d06d900"
+    },
+    "configs/universe_v1.yaml": {
+      "bytes": 1408,
+      "sha256": "4defe79af22ec0fb64974cffcd2990556c981959acba7b80fe896d127511612d"
+    },
+    "docs/corporate_actions_policy.md": {
+      "bytes": 224,
+      "sha256": "4abb6993cd685814ac8ae83fb520b0ca6864b4a43872a8bbe8d4450cb58bcb59"
+    },
+    "docs/frozen_test_protocol.md": {
+      "bytes": 249,
+      "sha256": "b90f8ec25ee45340e755ca745e82a9a9f5bcfc527c7a0072b536bd094b99725e"
+    },
+    "docs/preregistration_v1.md": {
+      "bytes": 3911,
+      "sha256": "bec97847171d2bcfd72ff45a461a1690441be3a06a5de67d8fbb481474626e4e"
+    },
+    "docs/survivorship_policy.md": {
+      "bytes": 229,
+      "sha256": "caeab745cab749c5816d781eedc82e3b7d3ac3ad3a4e3d5200512d65d5db17a9"
+    },
+    "docs/temporal_semantics.md": {
+      "bytes": 331,
+      "sha256": "38157f007979b335062904233eb92f3f525fe734d37be409ce2d4672a01b8c47"
+    }
+  },
+  "first_eligible_execution_date": "2007-03-01",
+  "first_eligible_signal_date": "2007-02-28",
+  "freeze_stage": "before_full_history_download",
+  "frozen_at_utc": "2026-07-17T01:42:47.249301+00:00",
+  "frozen_test_end": "2025-12-31",
+  "frozen_test_start": "2020-01-01",
+  "frozen_test_status": "sealed",
+  "mode": "research_only",
+  "schema_version": 1,
+  "universe_common_start": "2006-02-06",
+  "validation_end": "2019-12-31"
+}

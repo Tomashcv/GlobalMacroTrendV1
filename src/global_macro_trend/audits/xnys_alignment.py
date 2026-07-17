@@ -76,9 +76,15 @@ def audit_xnys_alignment(
     first_date = min(provider_dates)
     last_date = max(provider_dates)
 
-    calendar = xcals.get_calendar("XNYS")
-
     extended_end = last_date + timedelta(days=31)
+
+    # Explicit bounds prevent the available historical window from
+    # changing according to the date on which the audit is executed.
+    calendar = xcals.get_calendar(
+        "XNYS",
+        start=first_date.isoformat(),
+        end=extended_end.isoformat(),
+    )
 
     schedule = calendar.schedule.loc[first_date.isoformat() : extended_end.isoformat()]
 

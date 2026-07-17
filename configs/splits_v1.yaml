@@ -1,22 +1,44 @@
 version: 1
+status: frozen_before_full_history_download
+frozen_on: 2026-07-17
+
+date_semantics: execution_session_date
+signal_semantics: final_regular_session_close_of_previous_month
+execution_semantics: next_regular_session_open
+
+raw_history:
+  start: 2006-02-06
 
 warmup:
-  start: 2006-02-01
+  start: 2006-02-06
   end: 2007-02-28
+  evaluated: false
 
 development:
   start: 2007-03-01
   end: 2014-12-31
+  purpose:
+    - implementation
+    - debugging
+    - data_audits
+    - baseline_construction
 
 validation:
   start: 2015-01-01
   end: 2019-12-31
+  purpose:
+    - rule_validation
+    - robustness_checks
+    - final_configuration_selection
 
 frozen_test:
   start: 2020-01-01
   end: 2025-12-31
   status: sealed
+  data_download_allowed: false
+  metrics_allowed: false
 
 shadow:
   start: 2026-01-01
   status: incomplete_future_extension
+  primary_reporting: false
